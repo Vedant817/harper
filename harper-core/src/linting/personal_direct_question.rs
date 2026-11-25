@@ -1,10 +1,10 @@
 use super::{Lint, LintKind, Linter, Suggestion};
-use crate::{CharStringExt, Document, Span};
 use crate::TokenKind;
+use crate::{CharStringExt, Document, Span};
 
 const QUESTION_WORDS: &[&str] = &[
-    "what", "when", "where", "who", "why", "how", "which", "is", "are", "do", "does", "did",
-    "can", "could", "will", "would", "should",
+    "what", "when", "where", "who", "why", "how", "which", "is", "are", "do", "does", "did", "can",
+    "could", "will", "would", "should",
 ];
 
 /// Adds a question mark to an unpunctuated question-word line.
@@ -41,16 +41,22 @@ impl Linter for PersonalDirectQuestion {
             if first < last {
                 let first_token = &tokens[first];
                 let word = document.get_span_content(&first_token.span);
+                let second_is_to = tokens[first + 1..last]
+                    .iter()
+                    .find(|token| !token.kind.is_whitespace())
+                    .is_some_and(|token| {
+                        document
+                            .get_span_content(&token.span)
+                            .eq_any_ignore_ascii_case_str(&["to"])
+                    });
 
                 if word.eq_any_ignore_ascii_case_str(QUESTION_WORDS)
+                    && !second_is_to
                     && !tokens[first..last]
                         .iter()
                         .any(|token| token.kind.is_sentence_terminator())
                 {
-                    let span = Span::new(
-                        tokens[last - 1].span.start,
-                        tokens[last - 1].span.end,
-                    );
+                    let span = Span::new(tokens[last - 1].span.start, tokens[last - 1].span.end);
                     lints.push(Lint {
                         span,
                         lint_kind: LintKind::Punctuation,
@@ -104,7 +110,11 @@ mod tests {
 
     #[test]
     fn allows_a_question_word_inside_a_sentence() {
-        assert_lint_count("I wonder what time it is.", PersonalDirectQuestion::default(), 0);
+        assert_lint_count(
+            "I wonder what time it is.",
+            PersonalDirectQuestion::default(),
+            0,
+        );
     }
 
     #[test]
@@ -113,8 +123,18 @@ mod tests {
     }
 
     #[test]
-    fn flags_a_heading_like_line() {
-        // Known false positive: a heading such as "How to install" has no terminator.
-        assert_lint_count("How to install", PersonalDirectQuestion::default(), 1);
+    fn adds_a_question_mark_to_how_are_you() {
+        assert_suggestion_result(
+            "How are you",
+            PersonalDirectQuestion::default(),
+            "How are you?",
+        );
+    }
+
+    #[test]
+    fn allows_heading_like_infinitive_lines() {
+        assert_lint_count("How to install", PersonalDirectQuestion::default(), 0);
+        assert_lint_count("How to install Rust", PersonalDirectQuestion::default(), 0);
+        assert_lint_count("What to pack", PersonalDirectQuestion::default(), 0);
     }
 }
