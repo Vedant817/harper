@@ -330,8 +330,36 @@ test.describe('personal extension acceptance', () => {
 		await page
 			.locator('#harper-highlight[data-problem-text="an"]')
 			.waitFor({ state: 'visible', timeout: 10000 });
+		const search = page.locator('#search');
+		await search.click();
+		await expect(search).toBeFocused();
+		await search.fill('mistaek');
+		await page.waitForTimeout(300);
 		const count = await page.locator('#harper-highlight[data-problem-text="mistaek"]').count();
 		record('searchInputHighlights', count);
+		expect(count, 'Gmail search input must not be underlined.').toBe(0);
+		await expect(page.locator('#harper-highlight[data-problem-text="an"]')).toBeVisible();
+	});
+
+	test('search fields are skipped while drafts stay underlined', async ({ page }) => {
+		test.setTimeout(60000);
+		await page.goto('http://localhost:8081/search_inputs.html');
+		await page.locator('#draft').click();
+		await expect(page.locator('#harper-highlight[data-problem-text="an"]')).toBeVisible({
+			timeout: 10000,
+		});
+		for (const selector of ['#type-search', '#role-search', '#inside-role-search']) {
+			const field = page.locator(selector);
+			await field.click();
+			await expect(field).toBeFocused();
+			await field.fill('This is mistaek');
+			await page.waitForTimeout(300);
+		}
+		expect(
+			await page.locator('#harper-highlight[data-problem-text="mistaek"]').count(),
+			'Search inputs must not be underlined even when focused.',
+		).toBe(0);
+		await expect(page.locator('#harper-highlight[data-problem-text="an"]')).toBeVisible();
 	});
 
 	test('pre-filled draft on localhost gets no highlight before focus', async ({ page }) => {
