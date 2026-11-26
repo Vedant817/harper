@@ -18,6 +18,33 @@ function removeAssetsPlugin(options: { test: RegExp }): Plugin {
 	};
 }
 
+/** Prevent Vite from inlining the fallback WASM URL inside wasm-bindgen glue; BinaryModule always passes the URL explicitly. */
+function ignoreWasmGlueAssetUrlPlugin(): Plugin {
+	const glueBinaries = [
+		['/harper-wasm/pkg/harper_wasm.js', 'harper_wasm_bg.wasm'],
+		['/harper-wasm/pkg/harper_wasm_slim.js', 'harper_wasm_slim_bg.wasm'],
+	];
+	return {
+		name: 'ignore-wasm-glue-asset-url',
+		enforce: 'pre',
+		transform(code, id) {
+			const entry = glueBinaries.find(([glue]) => id.replace(/\\/g, '/').endsWith(glue));
+			if (!entry) {
+				return null;
+			}
+			const target = `new URL('${entry[1]}', import.meta.url)`;
+			const replacement = `new URL(/* @vite-ignore */ '${entry[1]}', import.meta.url)`;
+			if (!code.includes(target)) {
+				return null;
+			}
+			return {
+				code: code.split(target).join(replacement),
+				map: null,
+			};
+		},
+	};
+}
+
 export default defineConfig({
 	build: {
 		lib: {
@@ -45,6 +72,7 @@ export default defineConfig({
 	},
 	base: './',
 	plugins: [
+		ignoreWasmGlueAssetUrlPlugin(),
 		dts({
 			...apiExtractorConfig,
 			rollupTypes: true,
@@ -54,7 +82,7 @@ export default defineConfig({
 	],
 	worker: {
 		format: 'es',
-		plugins: () => [removeAssetsPlugin({ test: /\.wasm$/ })],
+		plugins: () => [ignoreWasmGlueAssetUrlPlugin(), removeAssetsPlugin({ test: /\.wasm$/ })],
 		rolldownOptions: {
 			output: {
 				codeSplitting: false,
@@ -67,14 +95,33 @@ export default defineConfig({
 		},
 	},
 	test: {
-		retry: process.env.CI ? 5 : 0,
-		browser: {
-			provider: playwright(),
-			enabled: true,
-			headless: true,
-			screenshotFailures: false,
-			instances: [{ browser: 'chromium' }, { browser: 'firefox' }],
-		},
+		projects: [
+			{
+				extends: true,
+				test: {
+					name: 'browser',
+					retry: process.env.CI ? 5 : 0,
+					exclude: ['**/node_modules/**', '**/.git/**', 'src/personalCases.test.ts'],
+					browser: {
+						provider: playwright(),
+						enabled: true,
+						headless: true,
+						screenshotFailures: false,
+						instances: [{ browser: 'chromium' }, { browser: 'firefox' }],
+					},
+				},
+			},
+			{
+				extends: true,
+				test: {
+					name: 'personal-node',
+					environment: 'node',
+					browser: { enabled: false },
+					include: ['src/personalCases.test.ts'],
+					retry: process.env.CI ? 5 : 0,
+				},
+			},
+		],
 	},
 	assetsInclude: ['**/*.wasm'],
 });
