@@ -73,18 +73,16 @@ build-wasm:
 
   cd "{{justfile_directory()}}/harper-wasm"
   full=(--target web --out-name harper_wasm --out-dir pkg)
-  slim=(--target web --out-name harper_wasm --no-default-features --out-dir pkg-slim)
+  slim=(--target web --out-name harper_wasm_slim --no-default-features --out-dir pkg)
   if [ "${DISABLE_WASM_OPT:-0}" -eq 1 ]; then
     full+=(--no-opt)
     slim+=(--no-opt)
   fi
 
   wasm-pack build "${full[@]}"
-  rm -rf pkg-slim
   wasm-pack build "${slim[@]}"
-  cp pkg-slim/harper_wasm_bg.wasm pkg/harper_wasm_slim_bg.wasm
   node check-wasm-import.mjs pkg/harper_wasm_bg.wasm
-  node check-wasm-import.mjs pkg/harper_wasm_slim_bg.wasm
+  node check-wasm-import.mjs pkg/harper_wasm_slim_bg.wasm ./harper_wasm_slim_bg.js
 
 # Build `harper.js` with all size optimizations available.
 alias build-harper-js := build-harperjs
@@ -92,11 +90,12 @@ build-harperjs: build-wasm
   #!/usr/bin/env bash
   set -eo pipefail
 
-  # Removes a duplicate copy of the WASM binary if Vite is left to its devices.
-  perl -pi -e 's/new URL\(.*\)/new URL()/g' "{{justfile_directory()}}/harper-wasm/pkg/harper_wasm.js"
-
   cd "{{justfile_directory()}}/packages/harper.js"
   pnpm install
+  # Personal test types refer to lint-framework, which itself needs harper.js types.
+  # Bootstrap real outputs, then run the normal type-checked build below.
+  pnpm exec vite build -l warn
+  pnpm --filter lint-framework build
   pnpm build
 
   # Generate API reference
