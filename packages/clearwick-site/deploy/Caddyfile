@@ -1,0 +1,12 @@
+{$CLEARWICK_SITE_ADDRESS:localhost:8080} {
+	root * {$CLEARWICK_SITE_ROOT:./build}
+	encode zstd gzip
+	@immutable path /_app/immutable/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+	@documents not path /_app/immutable/*
+	header @documents Cache-Control "no-cache"
+	header X-Content-Type-Options nosniff
+	header Referrer-Policy strict-origin-when-cross-origin
+	try_files {path} {path}.html {path}/index.html
+	file_server
+}

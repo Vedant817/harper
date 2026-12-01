@@ -1,34 +1,67 @@
-<div id="header" align="center">
-    <img src="logo.svg" width="400px" />
-    <h1>Harper</h1>
-</div>
+# Sentencekeep
 
-[![Harper Binaries](https://github.com/automattic/harper/actions/workflows/binaries.yml/badge.svg)](https://github.com/automattic/harper/actions/workflows/binaries.yml)
-[![Website](https://github.com/automattic/harper/actions/workflows/build_web.yml/badge.svg)](https://github.com/automattic/harper/actions/workflows/build_web.yml)
-[![Checks](https://github.com/automattic/harper/actions/workflows/just_checks.yml/badge.svg)](https://github.com/automattic/harper/actions/workflows/just_checks.yml)
-[![Crates.io](https://img.shields.io/crates/v/harper-ls)](https://crates.io/crates/harper-ls)
-![NPM Version](https://img.shields.io/npm/v/harper.js)
-![Downloads](https://img.shields.io/github/downloads/automattic/harper/total?label=Binary+Downloads)
-![Obsidian Plugin Downloads](https://img.shields.io/github/downloads/automattic/harper-obsidian-plugin/total?label=Obsidian+Plugin+Downloads)
+Grammar checking that runs on your device. Sentencekeep is an independent fork of Harper.
 
-Harper is an English grammar checker designed to be _just right._
-I created it after years of dealing with the shortcomings of the competition.
+## Relationship to Harper / Credits
 
-Grammarly was too expensive and too overbearing.
-Its suggestions lacked context, and were often just plain _wrong_.
-Not to mention: it's a privacy nightmare.
-Everything you write with Grammarly is sent to their servers.
-Their privacy policy claims they don't sell the data, but that doesn't mean they don't use it to train large language models and god knows what else.
-Not only that, but the round-trip-time of the network request makes revising your work all the more tedious.
+Sentencekeep is an independent fork of [Harper by Automattic](https://github.com/Automattic/harper), licensed under [Apache-2.0](LICENSE). Not affiliated with or endorsed by Automattic. See [NOTICE](NOTICE). Upstream contributors built the grammar engine and integrations this fork depends on.
 
-LanguageTool is great, if you have gigabytes of RAM to spare and are willing to download the ~16GB n-gram dataset.
-Besides the memory requirements, I found LanguageTool too slow: it would take several seconds to lint even a moderate-size document.
+Internal crate, npm package, binary and environment-variable names remain unchanged to keep upstream merges clean: `harper.js`, `harper-core`, `HARPER_PERSONAL`, and `HARPER_PERSONAL_EVAL` still apply. VS Code, Obsidian, WordPress and the upstream `packages/web` site retain their names.
 
-That's why I created Harper: it is the grammar checker that fits my needs.
-Not only does it take milliseconds to lint a document, take less than 1/50th of LanguageTool's memory footprint,
-but it is also completely private.
+## Names that still say Harper
 
-Harper is even small enough to load via [WebAssembly.](https://writewithharper.com)
+The controls `Turn Harper on`, `Turn Harper off`, and `Enjoying Harper? A quick review helps a lot.` retain their names. `review_banner.spec.ts` asserts those strings. Tests were not changed to match the rebrand.
+
+## What's different
+
+- Opt-in direct-question punctuation with heading exclusions: `harper-core/src/linting/personal_direct_question.rs`.
+- Editor discovery, shadow-root handling, focus handoff, pasted text and unfocused Gmail/LinkedIn drafts: `packages/chrome-plugin/src/contentScript/{editorHost,index,lintPage}.ts`.
+- Search fields are deliberately excluded from highlights, covered by `search_inputs.html` and `personal_acceptance.spec.ts`.
+- The personal regression suite runs in a Node Vitest project; opt in with `HARPER_PERSONAL_EVAL=1`.
+- Reproducible local evaluation: `eval/run_extension.py`, `eval/run_personal.py`, `eval/run_gec.py`.
+
+Grammar checking runs locally. Selection polish and idle polish can send text to a user-configured model endpoint; both default to off and the endpoint defaults to empty (`personalPolish.ts:56-64`). User-submitted domain feedback and problematic-lint reports send the entered fields to Harper's service (`DomainReview.svelte:27-34`, `ReportProblematicLint.svelte:22-30`).
+
+## Benchmarks
+
+See the [site instructions](packages/clearwick-site/README.md) and [machine-readable reports](eval/reports/). The site imports report data at build time and shows all recorded load runs. The [known failures](eval/reports/round10_known_failures.md) disclose Windows layout failures reproduced on pristine upstream. These figures do not establish superiority over commercial products.
+
+Recorded checks include 16/16 extension gates and 31/31 personal cases. The default browser suite ran 212 tests and skipped 31 opt-in cases. All load-run samples, including the newer runs, are recorded in [clearwick-evidence.json](eval/reports/clearwick-evidence.json). The CWEB-S scores are unchanged from upstream Harper.
+
+The maintained fork source is on the `personal/harper-extension` branch. The hosted product website is https://sentencekeep.vercel.app.
+
+## Run the website locally
+
+Install workspace dependencies with pnpm, then:
+
+```sh
+pnpm --filter clearwick-site dev
+pnpm --filter clearwick-site build
+pnpm --filter clearwick-site preview
+```
+
+The independent static SvelteKit package in `packages/clearwick-site` needs no database or analytics service. Build `harper.js` first if its generated output is absent. Repository naming is handled separately; this checkout keeps the existing remotes.
+
+## Build the Chrome extension
+
+Use the existing Rust, wasm-pack and pnpm toolchain. In PowerShell:
+
+```powershell
+$env:TARGET_BROWSER = 'chrome'
+$env:HARPER_PERSONAL = '1'
+pnpm install --frozen-lockfile
+Push-Location harper-wasm
+wasm-pack build --target web --out-name harper_wasm --out-dir pkg -- --locked
+wasm-pack build --target web --out-name harper_wasm_slim --out-dir pkg --no-default-features -- --locked
+Pop-Location
+pnpm --filter harper.js exec vite build
+pnpm --filter lint-framework build
+pnpm --filter harper.js build
+pnpm --filter components build
+pnpm --filter chrome-plugin build
+```
+
+Enable Developer mode in `chrome://extensions`, choose **Load unpacked**, and select `packages/chrome-plugin/build`. No Sentencekeep Web Store listing exists. The upstream contributor documentation below covers toolchain setup and development.
 
 ## Language Support
 

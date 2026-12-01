@@ -1,0 +1,116 @@
+{
+	"verifiedAt": "2026-12-01T11:01:08.729266+00:00",
+	"checks": [
+		{
+			"check": "Extension acceptance",
+			"result": "PASS",
+			"evidenceLog": "ux-final-gates.log",
+			"logBytes": 11264,
+			"logSha256": "fdd38d52136f9484f1d39fea6ea92626f44513814bd64422a4e9a58da414d2ab"
+		},
+		{
+			"check": "Chromium library suite",
+			"result": "PASS",
+			"evidenceLog": "ux-js-chromium.log",
+			"logBytes": 2004,
+			"logSha256": "c95bafd89ee58ba5ded696f66eaf7e673d14e1fb17f860370f1f0557d5fb17b6"
+		},
+		{
+			"check": "Personal Node cases",
+			"result": "PASS",
+			"evidenceLog": "ux-personal-node.log",
+			"logBytes": 261,
+			"logSha256": "fdc60de0e2651055c7c136678b2a59e6186b87bb2b9f140f0f310f9374e66cbd"
+		},
+		{
+			"check": "Rust question rule",
+			"result": "PASS",
+			"evidenceLog": "ux-rust.log",
+			"logBytes": 9682,
+			"logSha256": "568d4299efb415849b03c8be81fcaea87f4dafb78b7ae95fcb01d1af6b785507"
+		},
+		{
+			"check": "Rust linter integration",
+			"result": "PASS",
+			"evidenceLog": "ux-rust-linters.log",
+			"logBytes": 762,
+			"logSha256": "a2c6c76a26ce32096e09f7eb17964732938c5fe53d107d8f8d0deb8b1102bc67"
+		},
+		{
+			"check": "Unfocused draft repeats",
+			"result": "PASS",
+			"evidenceLog": "ux-repeat.log",
+			"logBytes": 7052,
+			"logSha256": "43338f40e5ce653e7e7ad0d00b58919d5823fdb15eaa396f00be4539d17173b9"
+		},
+		{
+			"check": "Personal CSS zoom",
+			"result": "PASS",
+			"evidenceLog": "ux-css-personal.log",
+			"logBytes": 4606,
+			"logSha256": "2078fe8709bc025322d894fe597689f7adab186e8b7fa392ac16b8c41d2379ba"
+		},
+		{
+			"check": "Public CSS zoom",
+			"result": "PASS",
+			"evidenceLog": "ux-css-public.log",
+			"logBytes": 2344,
+			"logSha256": "43533f7c2c28e88376fe338b6188b47fdbeadf67e021809f285ff12587008aa9"
+		},
+		{
+			"check": "Site browser and axe",
+			"result": "PASS",
+			"evidenceLog": "ux-site-smoke.log",
+			"logBytes": 3791,
+			"logSha256": "c87d6d1efc18111da0cf47d9e8c9322fb087e3ff84268ae9780c21271413edad"
+		},
+		{
+			"check": "Popup persistence",
+			"result": "PASS",
+			"evidenceLog": "ux-reviewed-popup.log",
+			"logBytes": 124,
+			"logSha256": "b733d0c951980919b9847c1e151443a835ff9b0e3a2a910600efec9f839aff93"
+		},
+		{
+			"check": "Confirmation transport fault diagnostic",
+			"result": "PASS",
+			"evidenceLog": "ux-popup-fault.log",
+			"logBytes": 223,
+			"logSha256": "5ae0893c268f0ca0ebcf13eeef3588c0c6a29aaad12357526ae990fc12b5d24d"
+		},
+		{
+			"check": "TestSprite novice UX",
+			"result": "PASS",
+			"evidenceLog": "ux-testsprite.log",
+			"logBytes": 3772,
+			"logSha256": "71560973c4f6198e9b2d540049114d1691ae7569f41c77efd51416e37325026b"
+		}
+	],
+	"loadRuns": [
+		{
+			"run": 1,
+			"gmailLoadMs": 95,
+			"gmailUnfocusedMs": 245,
+			"linkedinUnfocusedMs": 237
+		},
+		{
+			"run": 2,
+			"gmailLoadMs": 217,
+			"gmailUnfocusedMs": 212,
+			"linkedinUnfocusedMs": 235
+		},
+		{
+			"run": 3,
+			"gmailLoadMs": 202,
+			"gmailUnfocusedMs": 266,
+			"linkedinUnfocusedMs": 215
+		}
+	],
+	"limitations": [
+		"Full Playwright Firefox suite requires a separate patched browser; Zen smoke coverage is reported separately.",
+		"Firefox download is unsigned temporary testing only; persistent installation requires Mozilla signing.",
+		"Five upstream Windows layout failures remain documented, with unchanged test expectations."
+	],
+	"history": "Recovered November author dates use preserved source timestamps and dated audit reports; committer timestamps are current. New UI work is dated 2026-12-01.",
+	"rawLogAvailability": "These results and hashes were recorded during the implementation run. Its temporary raw logs were removed by the environment before publication resumed. Fresh publication checks are run separately; earlier results are not presented as new measurements."
+}
