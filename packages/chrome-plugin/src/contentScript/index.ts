@@ -1,4 +1,4 @@
-import { focusedEditor } from './editorHost';
+import { editorHostFromNode, focusedEditor } from './editorHost';
 
 /**
  * Silent scout. This file is injected in every frame and must not construct the
@@ -19,6 +19,15 @@ function allowsUnfocusedDraft(): boolean {
 }
 
 let arming = false;
+let armed = false;
+const pendingEditors = new Set<HTMLElement>();
+
+function recordPendingEditor(target?: EventTarget | null) {
+	const host = (target instanceof Node ? editorHostFromNode(target) : null) ?? focusedEditor();
+	if (host) {
+		pendingEditors.add(host);
+	}
+}
 
 function frameShouldLint(): boolean {
 	if (document.hidden || !document.hasFocus()) {
@@ -32,7 +41,11 @@ function frameShouldLint(): boolean {
 	return focusedEditor() != null;
 }
 
-function arm() {
+function arm(target?: EventTarget | null) {
+	if (armed) {
+		return;
+	}
+	recordPendingEditor(target);
 	if (arming || !frameShouldLint()) {
 		return;
 	}
@@ -40,7 +53,10 @@ function arm() {
 	arming = true;
 	void import('./lintPage')
 		.then((mod) => {
-			mod.startLintPage();
+			mod.startLintPage(Array.from(pendingEditors));
+			pendingEditors.clear();
+			armed = true;
+			arming = false;
 		})
 		.catch((error: unknown) => {
 			arming = false;
@@ -48,7 +64,7 @@ function arm() {
 		});
 }
 
-document.addEventListener('focusin', () => arm(), true);
+document.addEventListener('focusin', (event) => arm(event.composedPath()[0] ?? event.target), true);
 window.addEventListener('focus', () => arm());
 document.addEventListener('visibilitychange', () => {
 	if (!document.hidden) {

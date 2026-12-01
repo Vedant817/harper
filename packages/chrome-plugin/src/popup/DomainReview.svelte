@@ -1,5 +1,6 @@
 <script lang="ts">
 import { Button, Input, Label } from 'components';
+import { untrack } from 'svelte';
 import ProtocolClient from '../ProtocolClient';
 
 let {
@@ -10,9 +11,9 @@ let {
 }: { domain: string; works: boolean; feedback: string; onSubmit: () => void } = $props();
 
 // Local copies so the form can be edited without mutating props.
-let domain = $state(initialDomain);
-let works = $state(initialWorks);
-let feedback = $state(initialFeedback);
+let domain = $state(untrack(() => initialDomain));
+let works = $state(untrack(() => initialWorks));
+let feedback = $state(untrack(() => initialFeedback));
 
 let submitting = $state(false);
 let successful = $state(false);

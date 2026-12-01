@@ -524,10 +524,11 @@ async function removeWeirpack(id: string) {
     <!-- Header -->
     <Card class="flex shrink-0 items-center gap-3.5 p-3">
       <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 dark:bg-slate-800">
-        <img src={logo} alt="Harper logo" class="h-6 w-auto" />
+        <img src={logo} alt="Sentencekeep, a fork of Harper" class="h-6 w-auto" />
       </div>
       <div class="flex flex-col">
-        <h1 class="text-base font-semibold tracking-tight">Harper</h1>
+        <h1 class="text-base font-semibold tracking-tight">Sentencekeep settings</h1>
+        <p class="text-sm text-gray-600 dark:text-slate-300">Grammar checking works without an account. Change only the settings you need.</p>
         <p class="text-xs text-gray-500 dark:text-[#d1d5db]!">Extension Settings</p>
       </div>
     </Card>
@@ -636,6 +637,7 @@ async function removeWeirpack(id: string) {
                 <div class="space-y-3 py-3.5">
                   <div class="flex flex-col">
                     <h3 id="polish-label" class="text-base font-semibold">Selection polish</h3>
+                    <p class="text-sm text-gray-600 dark:text-slate-300">Optional AI rewriting. Leave this off for normal grammar checking. Enabling it can send your text to the model service you choose.</p>
                     <p id="polish-desc" class="text-xs text-gray-600 dark:text-[#d1d5db]!">
                       Optional, and off until you turn it on. Grammar underlines do not wait. A model on this computer stays on this computer. A non-local address sends the selection only after you confirm. The key stays in this browser.
                     </p>
@@ -995,3 +997,6 @@ async function removeWeirpack(id: string) {
     {/if}
   </div>
 </main>
+<style>
+ :global(body) { font-family: "Segoe UI", system-ui, sans-serif; }
+</style>

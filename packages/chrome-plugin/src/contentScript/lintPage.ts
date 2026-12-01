@@ -15,6 +15,7 @@ import {
 	editorHostFromNode,
 	focusedEditor,
 	isEditorHost,
+	isSearchInput,
 	querySelectorAllDeep,
 } from './editorHost';
 import { createGoogleDocsBridgeSync, isGoogleDocsPage } from './googleDocs';
@@ -27,16 +28,46 @@ import {
 } from './pageSettings';
 
 let fw: LintFramework;
+let fwReady = false;
 let syncGoogleDocsBridge: () => Promise<void> = async () => {};
 let started = false;
+const activatedEditors = new Set<HTMLElement>();
+
+function recordActivatedEditor(node: EventTarget | null) {
+	const host = editorHostFromNode(node instanceof Node ? node : null);
+	if (host) {
+		activatedEditors.add(host);
+	}
+}
 
 /** Load the grammar UI in this frame. The scout calls this only after the frame is in use. */
-export function startLintPage(): void {
+export function startLintPage(initialEditors: HTMLElement[] = []): void {
+	for (const host of initialEditors) {
+		activatedEditors.add(host);
+	}
+	const active = focusedEditor();
+	if (active) {
+		activatedEditors.add(active);
+	}
+
 	if (started) {
 		return;
 	}
 
 	started = true;
+	document.addEventListener(
+		'focusin',
+		(event) => {
+			// focusin is retargeted to the shadow host at the document level, so
+			// composedPath()[0] is the real editor inside an open shadow root.
+			const target = event.composedPath()[0] ?? event.target;
+			recordActivatedEditor(target);
+			if (fwReady) {
+				lintFocusedEditor(target, false);
+			}
+		},
+		{ capture: true },
+	);
 	void bootLintPage();
 }
 
@@ -66,6 +97,7 @@ async function bootLintPage() {
 			fw.update();
 		},
 	});
+	fwReady = true;
 	fw.setOpenSuggestionsOnHover(pageOpenSuggestionsOnHover());
 	chrome.storage.onChanged.addListener((changes, area) => {
 		if (area !== 'local') {
@@ -97,22 +129,17 @@ async function bootLintPage() {
 		scheduleDocsSync();
 	}
 
-	document.addEventListener(
-		'focusin',
-		(event) => {
-			// focusin is retargeted to the shadow host at the document level, so
-			// composedPath()[0] is the real editor inside an open shadow root.
-			lintFocusedEditor(event.composedPath()[0] ?? event.target, false);
-		},
-		{ capture: true },
-	);
-
 	scan();
 	if (document.body) {
 		observeMutations(document.body);
 		watchOpenShadows(document.body);
 	}
 
+	for (const host of activatedEditors) {
+		if (host.isConnected) {
+			lintFocusedEditor(host, false);
+		}
+	}
 	lintFocusedEditor(document.activeElement, false);
 
 	// The scout must not load this. A public build drops the import.
@@ -161,11 +188,21 @@ const UNFOCUSED_DRAFT_HOSTS = new Set(['mail.google.com', 'www.linkedin.com', 'l
 
 function relatesToFocusedEditor(element: Element): boolean {
 	const active = focusedEditor();
-	if (!active) {
-		return UNFOCUSED_DRAFT_HOSTS.has(window.location.hostname);
+	if (active) {
+		if (element === active || element.contains(active) || active.contains(element)) {
+			return true;
+		}
+	} else if (UNFOCUSED_DRAFT_HOSTS.has(window.location.hostname)) {
+		return true;
 	}
 
-	return element === active || element.contains(active) || active.contains(element);
+	for (const host of activatedEditors) {
+		if (element === host || element.contains(host) || host.contains(element)) {
+			return true;
+		}
+	}
+
+	return false;
 }
 
 /**
@@ -189,6 +226,10 @@ function getTextareaReasons(element: HTMLTextAreaElement, requireVisible: boolea
 
 	if (element.readOnly) {
 		reasons.push('readonly');
+	}
+
+	if (isSearchInput(element)) {
+		reasons.push('search-input');
 	}
 
 	return reasons;
@@ -394,6 +435,11 @@ function observeMutations(root: Node) {
 
 	observedRoots.add(root);
 	new MutationObserver(() => {
+		for (const host of activatedEditors) {
+			if (!host.isConnected) {
+				activatedEditors.delete(host);
+			}
+		}
 		scan();
 	}).observe(root, { childList: true, subtree: true });
 }

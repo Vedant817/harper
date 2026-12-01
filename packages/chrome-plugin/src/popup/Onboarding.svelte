@@ -6,9 +6,9 @@ let { onConfirm }: { onConfirm: () => void } = $props();
 let isConfirming = $state(false);
 
 const steps = [
-	'Start typing in any large text box — emails, docs, blog posts, you name it.',
-	'Keep writing — Harper quietly highlights potential hiccups as you go.',
-	'Click a highlight to open focused, context-aware suggestions.',
+	'Start typing in a supported text box, such as an email or a draft.',
+	'Sentencekeep underlines possible grammar issues as you write.',
+	'Click an underline to review and apply a suggestion.',
 ];
 
 function handleStart() {
@@ -25,10 +25,10 @@ function handleStart() {
 	<div class="space-y-4">
 		<div>
 			<h2 class="text-base font-semibold dark:text-white">
-				Welcome! Let’s see Harper in action:
+				Start using Sentencekeep
 			</h2>
 			<p class="mt-0.5 text-xs text-gray-500 dark:text-slate-400">
-				Three quick tips to get the most out of your writing assistant.
+				Grammar checking runs on your device.
 			</p>
 		</div>
 

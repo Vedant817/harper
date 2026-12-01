@@ -1,11 +1,8 @@
 <script lang="ts">
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { Button, Link } from 'components';
-import { onMount } from 'svelte';
-import { fly } from 'svelte/transition';
 import Fa from 'svelte-fa';
 import logo from '/logo.png';
-import detectBrowserEngine from '../detectBrowserEngine';
 import { main, type PopupState } from '../PopupState';
 import { HARPER_PERSONAL } from '../personal';
 import DomainReview from './DomainReview.svelte';
@@ -16,21 +13,7 @@ import ReportProblematicLint from './ReportProblematicLint.svelte';
 let popupState: PopupState = $state({ page: 'main' });
 
 let version = `v${chrome.runtime.getManifest().version}`;
-let latestVersion: string | null = $state(null);
-let versionMismatch = $state(false);
-
-onMount(async () => {
-	try {
-		const response = await fetch('https://writewithharper.com/latestversion');
-		if (!response.ok) return;
-
-		const fetchedVersion = (await response.text()).trim();
-		latestVersion = fetchedVersion;
-		versionMismatch = !!fetchedVersion && fetchedVersion !== version;
-	} catch (err) {
-		console.error('Failed to fetch latest version', err);
-	}
-});
+const REPO_URL = 'https://github.com/Vedant817/harper';
 
 $effect(() => {
 	chrome.storage.local.get({ popupState: { page: 'onboarding' } }).then((result) => {
@@ -45,20 +28,6 @@ $effect(() => {
 
 function openSettings() {
 	chrome.runtime?.openOptionsPage?.();
-}
-
-function openUpdateHelpPage() {
-	let url: string;
-
-	if (detectBrowserEngine() == 'chromium') {
-		url = 'https://writewithharper.com/docs/integrations/chrome-extension#Updating-the-Extension';
-	} else {
-		url = 'https://writewithharper.com/docs/integrations/firefox-extension#Updating-the-Extension';
-	}
-
-	chrome.tabs.create({
-		url,
-	});
 }
 
 // Per-page heights: compact for the main view, taller for forms.
@@ -94,12 +63,13 @@ $effect(() => {
         class="flex shrink-0 flex-row items-center justify-between gap-2 border-b border-gray-100 px-4 py-3 dark:border-slate-800"
     >
         <div class="flex flex-row items-center gap-2.5">
-            <img src={logo} alt="Harper logo" class="h-6 w-6 rounded-md" />
-            <span class="text-sm font-semibold tracking-tight">Harper</span>
+            <img src={logo} alt="Sentencekeep, a fork of Harper" class="h-6 w-6 rounded-md" />
+            <span class="text-sm font-semibold tracking-tight">Sentencekeep</span>
         </div>
 
         {#if popupState.page != 'main'}
             <Button
+                aria-label="Back to checking status"
                 class="bg-primary! text-black! hover:bg-primary/85!"
                 on:click={() => {
                     popupState = main();
@@ -108,29 +78,14 @@ $effect(() => {
                 <Fa icon={faArrowLeft} />
             </Button>
         {:else}
-            <button
-                type="button"
-                class="flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-xs transition-colors
-                    {versionMismatch
-                        ? 'border border-primary text-primary hover:bg-primary hover:text-black'
-                        : 'text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-white'}"
-                onclick={openUpdateHelpPage}
-                title={versionMismatch
-                    ? `Newer version available: ${latestVersion ?? ''}. Click to find out more.`
-                    : 'How to update'}
-            >
-                {#if versionMismatch}
-                    <span class="text-xs" aria-label="Update available">⚠️</span>
-                {/if}
-                <span class="text-xs font-mono">{version}</span>
-            </button>
+            <span class="text-xs font-mono" title="Installed version">{version}</span>
         {/if}
     </header>
 
     <!-- Flex container ensuring children take up full available height -->
     <div class="relative flex min-h-0 flex-1 flex-col overflow-hidden">
         {#if popupState.page == 'onboarding'}
-            <div class="flex h-full flex-col" in:fly={{ y: 12, duration: 250 }}>
+            <div class="flex h-full flex-col">
                 <Onboarding
                     onConfirm={() => {
                         popupState = main();
@@ -138,7 +93,7 @@ $effect(() => {
                 />
             </div>
         {:else if popupState.page == 'main'}
-            <div class="flex h-full flex-col" in:fly={{ y: 12, duration: 250 }}>
+            <div class="flex h-full flex-col">
                 <Main
                     onReviewDomain={(works, domain) => {
                         popupState = { page: 'domain-review', works, domain, feedback: '' };
@@ -146,7 +101,7 @@ $effect(() => {
                 />
             </div>
         {:else if popupState.page == 'report-error'}
-            <div class="flex h-full flex-col" in:fly={{ y: 12, duration: 250 }}>
+            <div class="flex h-full flex-col">
                 <ReportProblematicLint
                     example={popupState.example}
                     rule_id={popupState.rule_id}
@@ -157,7 +112,7 @@ $effect(() => {
                 />
             </div>
         {:else if popupState.page == 'domain-review'}
-            <div class="flex h-full flex-col" in:fly={{ y: 12, duration: 250 }}>
+            <div class="flex h-full flex-col">
                 <DomainReview
                     works={popupState.works}
                     domain={popupState.domain}
@@ -171,9 +126,24 @@ $effect(() => {
     </div>
 
     <footer class="flex items-center justify-center gap-6 px-3 py-2 text-sm border-t border-gray-100 rounded-b-lg bg-white/60 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-100">
-        <Link href="https://github.com/Automattic/harper" target="_blank" rel="noopener" class="text-primary">GitHub</Link>
-        <Link href="https://discord.com/invite/JBqcAaKrzQ" target="_blank" rel="noopener" class="text-primary">Discord</Link>
-        <Link href="https://writewithharper.com" target="_blank" rel="noopener" class="text-primary">Discover</Link>
-        <Link on:click={openSettings}>Settings</Link>
+        <Link href={REPO_URL} target="_blank" rel="noopener" class="text-primary">GitHub</Link>
+        <Link href="https://discord.com/invite/JBqcAaKrzQ" target="_blank" rel="noopener" class="text-primary">Harper Discord</Link>
+        <Link href="https://writewithharper.com" target="_blank" rel="noopener" class="text-primary">Upstream</Link>
+        <button type="button" class="settings-link" onclick={openSettings}>Settings</button>
     </footer>
 </div>
+<style>
+ .settings-link { color: #0645ad; background: transparent; border: 0; cursor: pointer; padding: 4px; text-decoration: underline; }
+ @media (prefers-color-scheme: dark) { .settings-link { color: #8ab4f8; } }
+ #harper-build { color: #171717; background: #fafafa; font-family: "Segoe UI", system-ui, sans-serif; border-radius: 4px; }
+ #harper-build :global(h1), #harper-build :global(h2), #harper-build :global(h3), #harper-build :global(button), #harper-build :global(select) { font-family: inherit; }
+ #harper-build :global(a) { color: #0645ad !important; text-underline-offset: 3px; }
+ #harper-build :global(.checking-action) { background: #0645ad !important; color: #fafafa !important; border-color: #0645ad !important; border-radius: 4px !important; }
+ #harper-build :global(:focus-visible) { outline: 2px solid #0645ad; outline-offset: 3px; }
+ @media (prefers-color-scheme: dark) {
+  #harper-build { color: #fafafa; background: #171717; }
+  #harper-build :global(a) { color: #8ab4f8 !important; }
+  #harper-build :global(.checking-action) { color: #171717 !important; background: #8ab4f8 !important; border-color: #8ab4f8 !important; }
+  #harper-build :global(:focus-visible) { outline-color: #8ab4f8; }
+ }
+</style>

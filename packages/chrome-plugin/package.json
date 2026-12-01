@@ -1,9 +1,9 @@
 {
 	"name": "chrome-plugin",
-	"displayName": "chrome-plugin",
-	"version": "3.1.0",
+	"displayName": "Sentencekeep",
+	"version": "3.1.1",
 	"author": "no one",
-	"description": "The private grammar checker for 21st Century English",
+	"description": "Grammar checking that runs on your device. A fork of Harper.",
 	"type": "module",
 	"license": "Apache-2.0",
 	"keywords": [

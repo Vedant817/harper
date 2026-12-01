@@ -2,7 +2,6 @@
 import { faThumbsDown, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
 import { Button } from 'components';
 import Fa from 'svelte-fa';
-import generateGreeting from '../generateGreeting';
 import ProtocolClient from '../ProtocolClient';
 import { HARPER_PERSONAL } from '../personal';
 import { parsePersonalPreset } from '../personalPreset';
@@ -12,6 +11,8 @@ let { onReviewDomain }: { onReviewDomain: (works: boolean, domain: string) => vo
 
 // UI State Flags
 let loaded = $state(false);
+let saving = $state(false);
+let saveError = $state('');
 
 let enabled = $state(true);
 let domain = $state('');
@@ -20,6 +21,8 @@ let site = $derived(domain || 'this page');
 let installDate: Date | null = $state(null);
 let hasBeenReviewed: boolean | null = $state(null);
 let personalPreset = $state<PersonalPresetId>('off');
+let presetSaving = $state(false);
+let presetStatus = $state('');
 const REVIEW_URL =
 	'https://chromewebstore.google.com/detail/private-grammar-checker-h/lodbfhdipoipcjmlebjbgmmgekckhpfb/reviews';
 
@@ -68,9 +71,20 @@ export async function getCurrentTabDomain(): Promise<string | undefined> {
 	}
 }
 
-function toggleDomainEnabled() {
+async function toggleDomainEnabled() {
+	if (saving) return;
+	const previous = enabled;
 	enabled = !enabled;
-	ProtocolClient.setDomainEnabled(domain, enabled);
+	saving = true;
+	saveError = '';
+	try {
+		await ProtocolClient.setDomainEnabled(domain, enabled);
+	} catch {
+		enabled = previous;
+		saveError = 'The setting was not saved. Try again.';
+	} finally {
+		saving = false;
+	}
 }
 
 function openReviewPage() {
@@ -82,10 +96,29 @@ async function reviewDomain(works: boolean) {
 	onReviewDomain(works, (await getCurrentTabDomain()) ?? 'unknown');
 }
 
-function choosePreset(event: Event) {
+async function choosePreset(event: Event) {
+	if (presetSaving) return;
+	const previous = personalPreset;
 	const next = parsePersonalPreset((event.currentTarget as HTMLSelectElement).value);
 	personalPreset = next;
-	void ProtocolClient.setPersonalPreset(next);
+	presetSaving = true;
+	presetStatus = 'Updating writing guidance';
+	let writeCompleted = false;
+	try {
+		await ProtocolClient.setPersonalPreset(next);
+		writeCompleted = true;
+		const stored = await ProtocolClient.getPersonalPreset();
+		personalPreset = stored;
+		presetStatus =
+			stored === next
+				? 'Writing preset saved.'
+				: 'Another preset is active. Review the selection above before continuing.';
+	} catch {
+		if (!writeCompleted) personalPreset = previous;
+		presetStatus = 'Could not confirm the saved preset. Reopen settings to check, then try again.';
+	} finally {
+		presetSaving = false;
+	}
 }
 
 function isFirefoxExtension(): boolean {
@@ -108,66 +141,14 @@ function daysSince(date: Date): number {
 
 <main class="flex h-full flex-col justify-between">
     {#if loaded}
-        <section
-            class="flex flex-1 flex-col items-center justify-center px-5 py-6 transition-colors"
-        >
-            <!-- Row Layout: power button left, greeting + status right -->
-            <div class="flex w-full flex-row items-center gap-5">
-
-                <!-- 1. Power Button -->
-                <Button
-                    size="lg"
-                    class="rounded-full! aspect-square h-24 w-24 shrink-0 p-0 shadow-lg transition-colors flex! flex-row items-center justify-center"
-                    color={enabled ? 'var(--color-primary)' : 'var(--color-cream-50)'}
-                    on:click={toggleDomainEnabled}
-                    aria-pressed={enabled}
-                    aria-label={enabled ? `Turn Harper off on ${site}` : `Turn Harper on for ${site}`}
-                    title={enabled ? 'Click to pause Harper here' : 'Click to enable Harper here'}
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-9 w-9"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        style="color: {enabled ? 'var(--color-cream-50)' : 'var(--color-primary)'}"
-                        aria-hidden="true"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M12 5v7m5.657-4.657a8 8 0 11-11.314 0"
-                        />
-                    </svg>
-                </Button>
-
-                <!-- 2. Greeting + status -->
-                <div class="flex min-w-0 flex-1 flex-col items-start gap-2 text-left">
-                
-                <!-- 1. Greeting -->
-                <h2 class="text-2xl font-medium dark:text-white">{generateGreeting()}</h2>
-                
-                <!-- 2. Status Bar -->
-                <div 
-                    class="flex max-w-full items-start gap-2 text-sm text-gray-600 dark:text-gray-200" 
-                    title={site}
-                >
-                    <span
-                        class="mt-1.5 h-2 w-2 shrink-0 rounded-full {enabled ? 'bg-emerald-400 shadow-[0_0_6px_1px_rgba(52,211,153,0.4)]' : 'bg-slate-500'}"
-                        aria-hidden="true"
-                    ></span>
-                    <span class="min-w-0">
-                        <span class="font-medium text-gray-500 dark:text-white/80">
-                            {enabled ? 'Harper is enabled on' : 'Harper is paused on'}
-                        </span>
-                        <span class="block font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{site}</span>
-                    </span>
-                </div>
-
-                </div>
-
-            </div>
+        <section class="flex flex-1 flex-col justify-center gap-3 px-5 py-5" aria-labelledby="checking-status">
+            <h2 id="checking-status" class="text-lg font-semibold dark:text-white">{enabled ? 'Checking is on' : 'Checking is paused'}</h2>
+            <p class="text-sm text-gray-700 dark:text-slate-200">For <strong class="[overflow-wrap:anywhere]">{site}</strong></p>
+            <p class="text-sm text-gray-600 dark:text-slate-300">{enabled ? 'Write in a text box. Click an underline to review a suggestion.' : 'Your writing will not be checked on this site until you resume.'}</p>
+            <Button class="checking-action min-h-11 rounded! border! border-slate-500! px-4! py-2! text-sm!" color={enabled ? 'light' : 'primary'} on:click={toggleDomainEnabled} disabled={saving} aria-pressed={enabled} aria-label={enabled ? `Turn Harper off on ${site}` : `Turn Harper on for ${site}`}>
+                {saving ? 'Saving setting' : enabled ? 'Pause on this site' : 'Resume checking'}
+            </Button>
+            <p class="text-xs text-gray-600 dark:text-slate-300" role="status">{saveError || 'Grammar checking runs on your device.'}</p>
         </section>
 
         {#if HARPER_PERSONAL}
@@ -177,18 +158,20 @@ function daysSince(date: Date): number {
                 </label>
                 <select
                     id="harper-preset"
+                    disabled={presetSaving}
                     class="h-9 rounded-md border border-gray-200 bg-white px-2 text-sm text-gray-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                     value={personalPreset}
                     onchange={choosePreset}
                 >
-                    <option value="off">Off</option>
+                    <option value="off">Standard grammar</option>
                     <option value="casual">Casual</option>
                     <option value="linkedin">LinkedIn DM</option>
                     <option value="email">Email</option>
                 </select>
                 <p class="text-xs leading-snug text-gray-500 dark:text-slate-400">
-                    Saved in this browser. Switching reloads the checker and drops the preset's style rules.
+                    Choose extra writing guidance. Standard grammar stays on. Saved only in this browser.
                 </p>
+                <p class="text-xs text-gray-600 dark:text-slate-300" role="status">{presetStatus}</p>
             </section>
         {:else if !isFirefox && installDate != null && daysSince(installDate) > 14 && hasBeenReviewed === false}
             <section class="flex shrink-0 flex-row items-center justify-between gap-3 bg-primary px-5 py-3 text-black">

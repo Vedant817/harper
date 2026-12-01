@@ -44,8 +44,9 @@ export function makeExtensionCSP(isDev: boolean, personal = false): string {
 /** Personal builds may call a model the user names. Public builds stay on the store host. */
 export function createManifest(personal: boolean) {
 	return defineManifest({
-		name: `Private Grammar & Spell Checker - Harper${isDev ? ' ➡️ Dev' : ''}`,
-		description: packageData.description,
+		name: `Sentencekeep${isDev ? ' Dev' : ''}`,
+		short_name: 'Sentencekeep',
+		description: 'Grammar checking that runs on your device. A fork of Harper.',
 		version: packageData.version,
 		manifest_version: 3,
 		action: {
@@ -54,7 +55,7 @@ export function createManifest(personal: boolean) {
 		options_page: 'options.html',
 		browser_specific_settings: {
 			gecko: {
-				id: 'harper@writewithharper.com',
+				id: '{91696439-95cf-4b78-81e5-29ff7fa9846d}',
 				strict_min_version: '146.0',
 			},
 		},
