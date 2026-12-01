@@ -1,35 +1,35 @@
 {
-  "passed": false,
+  "passed": true,
   "metrics": {
-    "cardOpenMs": 129,
-    "cardWidthPx": 279.99999237060547,
+    "cardOpenMs": 18,
+    "cardWidthPx": 266.10594940185547,
     "dialogCalls": [],
     "fullDraftTailUnderlined": true,
     "fullDraftWords": 142,
-    "gmailLoadMs": 845,
-    "gmailUnfocusedMs": 1371,
+    "gmailLoadMs": 203,
+    "gmailUnfocusedMs": 206,
     "highlightInShadowRoot": true,
-    "linkedinComboboxMs": 15,
-    "linkedinPasteMs": 17,
-    "linkedinUnfocusedMs": 1364,
+    "linkedinComboboxMs": 7,
+    "linkedinPasteMs": 11,
+    "linkedinUnfocusedMs": 238,
     "localhostUnfocusedHighlights": 0,
     "openDialogElements": 0,
-    "pasteUnderlineMs": 16,
-    "repeatedPunctuationMs": 331,
-    "searchInputHighlights": 1,
+    "pasteUnderlineMs": 11,
+    "repeatedPunctuationMs": 308,
+    "searchInputHighlights": 0,
     "shadowEditorUnderlined": true
   },
   "checks": [
     {
       "check": "paste underline <= 700 ms",
-      "observed": 16,
+      "observed": 11,
       "pass": true,
       "status": "PASS",
       "limit": 700
     },
     {
       "check": "repeated !!! underline <= 700 ms",
-      "observed": 331,
+      "observed": 308,
       "pass": true,
       "status": "PASS",
       "limit": 700
@@ -57,37 +57,37 @@
     },
     {
       "check": "LinkedIn dialog paste <= 700 ms",
-      "observed": 17,
+      "observed": 11,
       "pass": true,
       "status": "PASS",
       "limit": 700
     },
     {
       "check": "LinkedIn combobox paste <= 700 ms",
-      "observed": 15,
+      "observed": 7,
       "pass": true,
       "status": "PASS",
       "limit": 700
     },
     {
       "check": "Gmail prefilled draft <= 700 ms",
-      "observed": 845,
-      "pass": false,
-      "status": "FAIL",
+      "observed": 203,
+      "pass": true,
+      "status": "PASS",
       "limit": 700
     },
     {
       "check": "Gmail pre-filled without focus",
-      "observed": 1371,
-      "pass": false,
-      "status": "FAIL",
+      "observed": 206,
+      "pass": true,
+      "status": "PASS",
       "limit": 700
     },
     {
       "check": "LinkedIn pre-filled without focus",
-      "observed": 1364,
-      "pass": false,
-      "status": "FAIL",
+      "observed": 238,
+      "pass": true,
+      "status": "PASS",
       "limit": 700
     },
     {
@@ -98,15 +98,22 @@
       "limit": 0
     },
     {
+      "check": "search input highlights == 0",
+      "observed": 0,
+      "pass": true,
+      "status": "PASS",
+      "limit": 0
+    },
+    {
       "check": "card width <= 280 px",
-      "observed": 279.99999237060547,
+      "observed": 266.10594940185547,
       "pass": true,
       "status": "PASS",
       "limit": 280
     },
     {
       "check": "card opens <= 300 ms",
-      "observed": 129,
+      "observed": 18,
       "pass": true,
       "status": "PASS",
       "limit": 300

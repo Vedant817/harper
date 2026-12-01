@@ -1,0 +1,848 @@
+{
+  "loadRuns": [
+    {
+      "name": "Round 12",
+      "value": {
+        "samples": [
+          {
+            "run": 1,
+            "gmailLoadMs": 212,
+            "gmailUnfocusedMs": 224,
+            "linkedinUnfocusedMs": 241
+          },
+          {
+            "run": 2,
+            "gmailLoadMs": 200,
+            "gmailUnfocusedMs": 225,
+            "linkedinUnfocusedMs": 221
+          },
+          {
+            "run": 3,
+            "gmailLoadMs": 104,
+            "gmailUnfocusedMs": 236,
+            "linkedinUnfocusedMs": 335
+          }
+        ],
+        "medians": {
+          "gmailLoadMs": 200,
+          "gmailUnfocusedMs": 225,
+          "linkedinUnfocusedMs": 241
+        }
+      },
+      "sourceLog": "load-loop.log",
+      "sourceLogSha256": "0732854288BE0C6CF40ED2A1BD35BE603973564E4052CCFA5F62A5166E4FADB3",
+      "measuredAt": "2026-11-26",
+      "command": "playwright test --config playwright.eval.config.ts tests/personal_acceptance.spec.ts --grep \"pre-filled Gmail-like|without focus\" --repeat-each 1 --reporter=line (three runs)"
+    },
+    {
+      "name": "Round 14",
+      "value": {
+        "samples": [
+          {
+            "run": 1,
+            "gmailLoadMs": 198,
+            "gmailUnfocusedMs": 370,
+            "linkedinUnfocusedMs": 332
+          },
+          {
+            "run": 2,
+            "gmailLoadMs": 198,
+            "gmailUnfocusedMs": 365,
+            "linkedinUnfocusedMs": 248
+          },
+          {
+            "run": 3,
+            "gmailLoadMs": 198,
+            "gmailUnfocusedMs": 260,
+            "linkedinUnfocusedMs": 256
+          }
+        ],
+        "medians": {
+          "gmailLoadMs": 198,
+          "gmailUnfocusedMs": 365,
+          "linkedinUnfocusedMs": 256
+        }
+      },
+      "sourceLog": "load-loop.log",
+      "sourceLogSha256": "12F1C8C57B3CE46BC0B4CB5D5FDCE2C2E7201349795F3B08F80F0C0A11897E43",
+      "measuredAt": "2026-11-26",
+      "command": "playwright test --config playwright.eval.config.ts tests/personal_acceptance.spec.ts --grep \"pre-filled Gmail-like|without focus\" --repeat-each 1 --reporter=line (three runs)"
+    },
+    {
+      "name": "Round 15 set 1",
+      "value": {
+        "samples": [
+          {
+            "linkedinUnfocusedMs": 235,
+            "gmailLoadMs": 193,
+            "gmailUnfocusedMs": 223,
+            "run": 1
+          },
+          {
+            "linkedinUnfocusedMs": 247,
+            "gmailLoadMs": 201,
+            "gmailUnfocusedMs": 239,
+            "run": 2
+          },
+          {
+            "linkedinUnfocusedMs": 241,
+            "gmailLoadMs": 205,
+            "gmailUnfocusedMs": 230,
+            "run": 3
+          }
+        ],
+        "medians": {
+          "linkedinUnfocusedMs": 241,
+          "gmailLoadMs": 201,
+          "gmailUnfocusedMs": 230
+        }
+      },
+      "sourceLog": "loop1.log",
+      "sourceLogSha256": "2CDC05B33A1585F0A5596B4D7296E4D88BBCBA4C073ADEA427A73E21018C0E40",
+      "measuredAt": "2026-11-26T12:35:39.8595399Z",
+      "command": "playwright test --config playwright.eval.config.ts tests/personal_acceptance.spec.ts --grep \"pre-filled Gmail-like|without focus\" --repeat-each 1 --reporter=line (three runs)"
+    },
+    {
+      "name": "Round 15 set 2",
+      "value": {
+        "samples": [
+          {
+            "linkedinUnfocusedMs": 240,
+            "run": 1,
+            "gmailLoadMs": 105,
+            "gmailUnfocusedMs": 234
+          },
+          {
+            "linkedinUnfocusedMs": 228,
+            "run": 2,
+            "gmailLoadMs": 110,
+            "gmailUnfocusedMs": 235
+          },
+          {
+            "linkedinUnfocusedMs": 238,
+            "run": 3,
+            "gmailLoadMs": 105,
+            "gmailUnfocusedMs": 227
+          }
+        ],
+        "medians": {
+          "linkedinUnfocusedMs": 238,
+          "gmailLoadMs": 105,
+          "gmailUnfocusedMs": 234
+        }
+      },
+      "sourceLog": "loop2-actual.log",
+      "sourceLogSha256": "2E41184E82A5571AA2192C563E1417AC1552D8AC8EA6F189030D38BC2BA474D9",
+      "measuredAt": "2026-11-26T12:40:14.2087049Z",
+      "command": "playwright test --config playwright.eval.config.ts tests/personal_acceptance.spec.ts --grep \"pre-filled Gmail-like|without focus\" --repeat-each 1 --reporter=line (three runs)"
+    },
+    {
+      "name": "Round 15 set 3",
+      "value": {
+        "samples": [
+          {
+            "gmailLoadMs": 200,
+            "run": 1,
+            "linkedinUnfocusedMs": 232,
+            "gmailUnfocusedMs": 234
+          },
+          {
+            "gmailLoadMs": 101,
+            "run": 2,
+            "linkedinUnfocusedMs": 224,
+            "gmailUnfocusedMs": 229
+          },
+          {
+            "gmailLoadMs": 94,
+            "run": 3,
+            "linkedinUnfocusedMs": 230,
+            "gmailUnfocusedMs": 226
+          }
+        ],
+        "medians": {
+          "gmailLoadMs": 101,
+          "gmailUnfocusedMs": 229,
+          "linkedinUnfocusedMs": 230
+        }
+      },
+      "sourceLog": "loop3.log",
+      "sourceLogSha256": "D57A6A0FE4F1FD8000C66E03AA6CC1085C8A9123B4D9167E8029D2713F830E22",
+      "measuredAt": "2026-11-26T12:41:42.6909635Z",
+      "command": "playwright test --config playwright.eval.config.ts tests/personal_acceptance.spec.ts --grep \"pre-filled Gmail-like|without focus\" --repeat-each 1 --reporter=line (three runs)"
+    },
+    {
+      "name": "December 1 UX release",
+      "value": {
+        "samples": [
+          {
+            "run": 1,
+            "gmailLoadMs": 95,
+            "gmailUnfocusedMs": 245,
+            "linkedinUnfocusedMs": 237
+          },
+          {
+            "run": 2,
+            "gmailLoadMs": 217,
+            "gmailUnfocusedMs": 212,
+            "linkedinUnfocusedMs": 235
+          },
+          {
+            "run": 3,
+            "gmailLoadMs": 202,
+            "gmailUnfocusedMs": 266,
+            "linkedinUnfocusedMs": 215
+          }
+        ],
+        "medians": {
+          "gmailLoadMs": 202,
+          "gmailUnfocusedMs": 245,
+          "linkedinUnfocusedMs": 235
+        }
+      },
+      "sourceLog": "ux-load-loop.log",
+      "sourceLogSha256": "12fc3b774fc4c4a180b527087737407cf4bd0e7bae0fc1b60dc653bfd123a13b",
+      "measuredAt": "2026-12-01T10:54:26.845065+00:00",
+      "command": "HARPER_PERSONAL_EVAL=1 pnpm exec playwright test --config playwright.eval.config.ts tests/personal_acceptance.spec.ts --grep \"pre-filled Gmail-like|without focus\" --reporter=line (three separate runs)"
+    }
+  ],
+  "tests": {
+    "name": "Default browser suite",
+    "value": {
+      "defaultPassed": 212,
+      "defaultSkipped": 31
+    },
+    "sourceLog": "harper-tests.log",
+    "sourceLogSha256": "E37ED78CA6791FB9830E5C89E6D8E327E4860CAA13B69133CFBAEC4AF70D1659",
+    "measuredAt": "2026-11-26",
+    "command": "pnpm test (HARPER_PERSONAL_EVAL unset)"
+  },
+  "bundle": {
+    "name": "Extension bundle",
+    "value": {
+      "bytes": 227844,
+      "dataUris": 0
+    },
+    "sourceLog": "bundle-accepted.log",
+    "sourceLogSha256": "AEC29C9033AEC8014C951B2EFB6CF9400700D7C5E38F868D8F6CA0255524D246",
+    "measuredAt": "2026-11-26",
+    "command": "Get-ChildItem build -Recurse -Filter *.js; rg -c data:application/wasm build"
+  },
+  "recordedChecks": {
+    "name": "Round 15 extension gates",
+    "value": {
+      "passed": 16,
+      "total": 16
+    },
+    "sourceLog": "extension-gates.log",
+    "sourceLogSha256": "B4EDE011D9A67DC4A87F4FD2C96E56C35045C815C194D6F034FA4C2433469A49",
+    "measuredAt": "2026-11-26",
+    "command": "python eval/run_extension.py"
+  },
+  "machine": {
+    "name": "Test machine",
+    "value": "Windows 11 Home Single Language 10.0.26300, Intel Core i7-13700HX, Chromium 158.0.8127.18",
+    "sourceLog": "machine.log",
+    "sourceLogSha256": "F4670FAA5E1089FF1BE3C1F96F4D8CB24976D19F6BDD00D7B41E8F63A0AB9F04",
+    "measuredAt": "2026-11-26",
+    "command": "Get-CimInstance Win32_OperatingSystem; Get-CimInstance Win32_Processor; Chromium version from browser-audit-release.log"
+  },
+  "launchAttempts": [
+    {
+      "value": "Wrong working directory prevented command launch. No tests ran and no measurements were collected. The corrected command is recorded in loop2-actual.log.",
+      "sourceLog": "loop2.log",
+      "sourceLogSha256": "4338AC6E7B3FC72EF36974646C19EA990FCD0A6E5E77109BD9A855549BB2E14C",
+      "measuredAt": "2026-11-26",
+      "command": "playwright test --config playwright.eval.config.ts tests/personal_acceptance.spec.ts --grep \"pre-filled Gmail-like|without focus\" --repeat-each 1 --reporter=line (three runs)"
+    }
+  ],
+  "personalRun": {
+    "value": {
+      "passed": 31,
+      "total": 31
+    },
+    "sourceLog": "personal.log",
+    "sourceLogSha256": "399048A73A5CDCFD4AF2695617273FF2027A7796D015172704847A77470132AB",
+    "measuredAt": "2026-11-26",
+    "command": "python eval/run_personal.py"
+  },
+  "lighthouseRuns": {
+    "before": [
+      {
+        "file": "C:\\Users\\vedan\\AppData\\Local\\Temp\\harper-r16\\before-1.json",
+        "date": "2026-11-26T13:44:38.805Z",
+        "scores": {
+          "performance": 74,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pwa": "Not reported by Lighthouse 12",
+        "metrics": {
+          "first-contentful-paint": 1589.7052500000004,
+          "largest-contentful-paint": 82098.107,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.0112712153106476,
+          "speed-index": 1743.3509899905625,
+          "interactive": 82100.557,
+          "total-byte-weight": 16472423
+        },
+        "largestRequests": [
+          {
+            "url": "http://127.0.0.1:4190/_app/immutable/assets/harper_wasm_slim_bg.DZ62j8FG.wasm",
+            "transferSize": 16374516,
+            "resourceSize": 16374227
+          },
+          {
+            "url": "http://127.0.0.1:4190/_app/immutable/chunks/DhybIzSf.js",
+            "transferSize": 29216,
+            "resourceSize": 122442
+          },
+          {
+            "url": "http://127.0.0.1:4190/_app/immutable/entry/start.C03x6qSm.js",
+            "transferSize": 11661,
+            "resourceSize": 29855
+          }
+        ],
+        "lcpElement": "Not included in report",
+        "command": "$env:CHROME_PATH = node -e \"const {chromium}=require('./packages/chrome-plugin/node_modules/@playwright/test'); process.stdout.write(chromium.executablePath())\"; node node_modules/.pnpm/lighthouse@12.4.0/node_modules/lighthouse/cli/index.js http://127.0.0.1:4190 --chrome-flags=\"--headless --no-sandbox\" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=\"$env:TEMP\\harper-r16\\before-1.json\" --quiet",
+        "logSha256": "39CB7512BB8BDE2FC8CFD41A328DA70ECEE81739D11CD077FC3E64602A6EBBDC"
+      },
+      {
+        "file": "C:\\Users\\vedan\\AppData\\Local\\Temp\\harper-r16\\before-2.json",
+        "date": "2026-11-26T13:46:21.391Z",
+        "scores": {
+          "performance": 74,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pwa": "Not reported by Lighthouse 12",
+        "metrics": {
+          "first-contentful-paint": 1585.0627500000003,
+          "largest-contentful-paint": 82093.417,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.0112712153106476,
+          "speed-index": 1853.4196380085352,
+          "interactive": 82095.917,
+          "total-byte-weight": 16472423
+        },
+        "largestRequests": [
+          {
+            "url": "http://127.0.0.1:4190/_app/immutable/assets/harper_wasm_slim_bg.DZ62j8FG.wasm",
+            "transferSize": 16374516,
+            "resourceSize": 16374227
+          },
+          {
+            "url": "http://127.0.0.1:4190/_app/immutable/chunks/DhybIzSf.js",
+            "transferSize": 29216,
+            "resourceSize": 122442
+          },
+          {
+            "url": "http://127.0.0.1:4190/_app/immutable/entry/start.C03x6qSm.js",
+            "transferSize": 11661,
+            "resourceSize": 29855
+          }
+        ],
+        "lcpElement": "Not included in report",
+        "command": "$env:CHROME_PATH = node -e \"const {chromium}=require('./packages/chrome-plugin/node_modules/@playwright/test'); process.stdout.write(chromium.executablePath())\"; node node_modules/.pnpm/lighthouse@12.4.0/node_modules/lighthouse/cli/index.js http://127.0.0.1:4190 --chrome-flags=\"--headless --no-sandbox\" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=\"$env:TEMP\\harper-r16\\before-2.json\" --quiet",
+        "logSha256": "8BC7DE38F48C08D18E41AE53F69AB710DB0CC356C261E042D262ADEAE7ADDAB5"
+      },
+      {
+        "file": "C:\\Users\\vedan\\AppData\\Local\\Temp\\harper-r16\\before-3.json",
+        "date": "2026-11-26T13:47:26.926Z",
+        "scores": {
+          "performance": 74,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pwa": "Not reported by Lighthouse 12",
+        "metrics": {
+          "first-contentful-paint": 1716.5,
+          "largest-contentful-paint": 82267.5,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.0112712153106476,
+          "speed-index": 1716.5,
+          "interactive": 82269.95000000001,
+          "total-byte-weight": 16472423
+        },
+        "largestRequests": [
+          {
+            "url": "http://127.0.0.1:4190/_app/immutable/assets/harper_wasm_slim_bg.DZ62j8FG.wasm",
+            "transferSize": 16374516,
+            "resourceSize": 16374227
+          },
+          {
+            "url": "http://127.0.0.1:4190/_app/immutable/chunks/DhybIzSf.js",
+            "transferSize": 29216,
+            "resourceSize": 122442
+          },
+          {
+            "url": "http://127.0.0.1:4190/_app/immutable/entry/start.C03x6qSm.js",
+            "transferSize": 11661,
+            "resourceSize": 29855
+          }
+        ],
+        "lcpElement": "Not included in report",
+        "command": "$env:CHROME_PATH = node -e \"const {chromium}=require('./packages/chrome-plugin/node_modules/@playwright/test'); process.stdout.write(chromium.executablePath())\"; node node_modules/.pnpm/lighthouse@12.4.0/node_modules/lighthouse/cli/index.js http://127.0.0.1:4190 --chrome-flags=\"--headless --no-sandbox\" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=\"$env:TEMP\\harper-r16\\before-3.json\" --quiet",
+        "logSha256": "C0747B9B09D3DDB0ABA7DE0DF27B0D7546A34AF8193C699AC05D88A907831C4C"
+      }
+    ],
+    "after": [
+      {
+        "file": "C:\\Users\\vedan\\AppData\\Local\\Temp\\harper-r16\\final-1.json",
+        "date": "2026-11-26T14:06:59.529Z",
+        "scores": {
+          "performance": 74,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pwa": "Not reported by Lighthouse 12",
+        "metrics": {
+          "first-contentful-paint": 1595.2805000000003,
+          "largest-contentful-paint": 82152.357,
+          "total-blocking-time": 3.9999999999997726,
+          "cumulative-layout-shift": 0.004223176588818957,
+          "speed-index": 1595.2805000000003,
+          "interactive": 82155.25700000001,
+          "total-byte-weight": 16473577
+        },
+        "largestRequests": [
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/assets/harper_wasm_slim_bg.DZ62j8FG.wasm",
+            "transferSize": 16374516,
+            "resourceSize": 16374227
+          },
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/chunks/B_QqrUxs.js",
+            "transferSize": 29217,
+            "resourceSize": 122442
+          },
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/entry/start.BumwLoUY.js",
+            "transferSize": 11657,
+            "resourceSize": 29850
+          }
+        ],
+        "lcpElement": "Not included in report",
+        "command": "$env:CHROME_PATH = node -e \"const {chromium}=require('./packages/chrome-plugin/node_modules/@playwright/test'); process.stdout.write(chromium.executablePath())\"; node node_modules/.pnpm/lighthouse@12.4.0/node_modules/lighthouse/cli/index.js http://127.0.0.1:4192 --chrome-flags=\"--headless --no-sandbox\" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=\"$env:TEMP\\harper-r16\\final-1.json\" --quiet",
+        "logSha256": "6F56F7745A3B32B60C3D8056E0AE0A43BC56BF6279E5BA7BF153968BA707CFEC"
+      },
+      {
+        "file": "C:\\Users\\vedan\\AppData\\Local\\Temp\\harper-r16\\final-2.json",
+        "date": "2026-11-26T14:08:06.927Z",
+        "scores": {
+          "performance": 74,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pwa": "Not reported by Lighthouse 12",
+        "metrics": {
+          "first-contentful-paint": 1588.5472499999998,
+          "largest-contentful-paint": 82153.56300000001,
+          "total-blocking-time": 9.499999999999773,
+          "cumulative-layout-shift": 0.005491104894930884,
+          "speed-index": 1588.5472499999998,
+          "interactive": 82157.013,
+          "total-byte-weight": 16473577
+        },
+        "largestRequests": [
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/assets/harper_wasm_slim_bg.DZ62j8FG.wasm",
+            "transferSize": 16374516,
+            "resourceSize": 16374227
+          },
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/chunks/B_QqrUxs.js",
+            "transferSize": 29217,
+            "resourceSize": 122442
+          },
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/entry/start.BumwLoUY.js",
+            "transferSize": 11657,
+            "resourceSize": 29850
+          }
+        ],
+        "lcpElement": "Not included in report",
+        "command": "$env:CHROME_PATH = node -e \"const {chromium}=require('./packages/chrome-plugin/node_modules/@playwright/test'); process.stdout.write(chromium.executablePath())\"; node node_modules/.pnpm/lighthouse@12.4.0/node_modules/lighthouse/cli/index.js http://127.0.0.1:4192 --chrome-flags=\"--headless --no-sandbox\" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=\"$env:TEMP\\harper-r16\\final-2.json\" --quiet",
+        "logSha256": "7526E1DBDD0E7BDC7F007C9AF2D36D0CBEFEC3C4C45E9E243DF67CCC49C963CD"
+      },
+      {
+        "file": "C:\\Users\\vedan\\AppData\\Local\\Temp\\harper-r16\\final-3.json",
+        "date": "2026-11-26T14:08:52.192Z",
+        "scores": {
+          "performance": 74,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pwa": "Not reported by Lighthouse 12",
+        "metrics": {
+          "first-contentful-paint": 1749,
+          "largest-contentful-paint": 82360.5,
+          "total-blocking-time": 14.5,
+          "cumulative-layout-shift": 0.005491104894930884,
+          "speed-index": 1749,
+          "interactive": 82364.45000000001,
+          "total-byte-weight": 16473577
+        },
+        "largestRequests": [
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/assets/harper_wasm_slim_bg.DZ62j8FG.wasm",
+            "transferSize": 16374516,
+            "resourceSize": 16374227
+          },
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/chunks/B_QqrUxs.js",
+            "transferSize": 29217,
+            "resourceSize": 122442
+          },
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/entry/start.BumwLoUY.js",
+            "transferSize": 11657,
+            "resourceSize": 29850
+          }
+        ],
+        "lcpElement": "Not included in report",
+        "command": "$env:CHROME_PATH = node -e \"const {chromium}=require('./packages/chrome-plugin/node_modules/@playwright/test'); process.stdout.write(chromium.executablePath())\"; node node_modules/.pnpm/lighthouse@12.4.0/node_modules/lighthouse/cli/index.js http://127.0.0.1:4192 --chrome-flags=\"--headless --no-sandbox\" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=\"$env:TEMP\\harper-r16\\final-3.json\" --quiet",
+        "logSha256": "B1DE5768D174D3CFA2454F10F93254ABAB954931F879707DDC89EFF1EA402CC5"
+      }
+    ],
+    "medians": {
+      "before": {
+        "scores": {
+          "performance": 74,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 1589.7052500000004,
+          "largest-contentful-paint": 82098.107,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.0112712153106476,
+          "speed-index": 1743.3509899905625,
+          "interactive": 82100.557,
+          "total-byte-weight": 16472423
+        }
+      },
+      "after": {
+        "scores": {
+          "performance": 74,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 1595.2805000000003,
+          "largest-contentful-paint": 82153.56300000001,
+          "total-blocking-time": 9.499999999999773,
+          "cumulative-layout-shift": 0.005491104894930884,
+          "speed-index": 1595.2805000000003,
+          "interactive": 82157.013,
+          "total-byte-weight": 16473577
+        }
+      }
+    },
+    "result": "Performance remains 74. The post-load idle trigger still starts the WASM transfer inside the observed page-load window. The target of 90 was not reached. No Lighthouse data is rendered by the site.",
+    "intermediateAfter": [
+      {
+        "file": "C:\\Users\\vedan\\AppData\\Local\\Temp\\harper-r16\\after-1.json",
+        "date": "2026-11-26T13:52:04.076Z",
+        "scores": {
+          "performance": 74,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pwa": "Not reported by Lighthouse 12",
+        "metrics": {
+          "first-contentful-paint": 1595.171,
+          "largest-contentful-paint": 82100.354,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.005491104894930884,
+          "speed-index": 1681.696620006609,
+          "interactive": 82102.20400000001,
+          "total-byte-weight": 16473593
+        },
+        "largestRequests": [
+          {
+            "url": "http://127.0.0.1:4191/_app/immutable/assets/harper_wasm_slim_bg.DZ62j8FG.wasm",
+            "transferSize": 16374516,
+            "resourceSize": 16374227
+          },
+          {
+            "url": "http://127.0.0.1:4191/_app/immutable/chunks/B_QqrUxs.js",
+            "transferSize": 29217,
+            "resourceSize": 122442
+          },
+          {
+            "url": "http://127.0.0.1:4191/_app/immutable/entry/start.COdkVBWN.js",
+            "transferSize": 11656,
+            "resourceSize": 29850
+          }
+        ],
+        "lcpElement": "Not included in report",
+        "command": "$env:CHROME_PATH = node -e \"const {chromium}=require('./packages/chrome-plugin/node_modules/@playwright/test'); process.stdout.write(chromium.executablePath())\"; node node_modules/.pnpm/lighthouse@12.4.0/node_modules/lighthouse/cli/index.js http://127.0.0.1:4191 --chrome-flags=\"--headless --no-sandbox\" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=\"$env:TEMP\\harper-r16\\after-1.json\" --quiet",
+        "logSha256": "975A67EB458EE4ECD5364776D72F10FB5FCCE1A5FDA03B641B6BD44E6F611C27"
+      },
+      {
+        "file": "C:\\Users\\vedan\\AppData\\Local\\Temp\\harper-r16\\after-2.json",
+        "date": "2026-11-26T13:54:29.177Z",
+        "scores": {
+          "performance": 74,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pwa": "Not reported by Lighthouse 12",
+        "metrics": {
+          "first-contentful-paint": 1715,
+          "largest-contentful-paint": 82266,
+          "total-blocking-time": 1,
+          "cumulative-layout-shift": 0.005491104894930884,
+          "speed-index": 1715,
+          "interactive": 82268.6,
+          "total-byte-weight": 16473601
+        },
+        "largestRequests": [
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/assets/harper_wasm_slim_bg.DZ62j8FG.wasm",
+            "transferSize": 16374516,
+            "resourceSize": 16374227
+          },
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/chunks/B_QqrUxs.js",
+            "transferSize": 29217,
+            "resourceSize": 122442
+          },
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/entry/start.Cdj12n9l.js",
+            "transferSize": 11660,
+            "resourceSize": 29855
+          }
+        ],
+        "lcpElement": "Not included in report",
+        "command": "$env:CHROME_PATH = node -e \"const {chromium}=require('./packages/chrome-plugin/node_modules/@playwright/test'); process.stdout.write(chromium.executablePath())\"; node node_modules/.pnpm/lighthouse@12.4.0/node_modules/lighthouse/cli/index.js http://127.0.0.1:4192 --chrome-flags=\"--headless --no-sandbox\" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=\"$env:TEMP\\harper-r16\\after-2.json\" --quiet",
+        "logSha256": "BC4BBEE996898D0301A10DC135A640A2FFAA934E2A31D8FD708E9EDDDA853140"
+      },
+      {
+        "file": "C:\\Users\\vedan\\AppData\\Local\\Temp\\harper-r16\\after-3.json",
+        "date": "2026-11-26T13:56:07.151Z",
+        "scores": {
+          "performance": 74,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pwa": "Not reported by Lighthouse 12",
+        "metrics": {
+          "first-contentful-paint": 1584.4175000000002,
+          "largest-contentful-paint": 82095.39,
+          "total-blocking-time": 2.5,
+          "cumulative-layout-shift": 0.005491104894930884,
+          "speed-index": 1584.4175000000002,
+          "interactive": 82098.14,
+          "total-byte-weight": 16473601
+        },
+        "largestRequests": [
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/assets/harper_wasm_slim_bg.DZ62j8FG.wasm",
+            "transferSize": 16374516,
+            "resourceSize": 16374227
+          },
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/chunks/B_QqrUxs.js",
+            "transferSize": 29217,
+            "resourceSize": 122442
+          },
+          {
+            "url": "http://127.0.0.1:4192/_app/immutable/entry/start.Cdj12n9l.js",
+            "transferSize": 11660,
+            "resourceSize": 29855
+          }
+        ],
+        "lcpElement": "Not included in report",
+        "command": "$env:CHROME_PATH = node -e \"const {chromium}=require('./packages/chrome-plugin/node_modules/@playwright/test'); process.stdout.write(chromium.executablePath())\"; node node_modules/.pnpm/lighthouse@12.4.0/node_modules/lighthouse/cli/index.js http://127.0.0.1:4192 --chrome-flags=\"--headless --no-sandbox\" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=\"$env:TEMP\\harper-r16\\after-3.json\" --quiet",
+        "logSha256": "9FE413F584FC24390D5C98039D080A2D0DD757AC62BFEBAD64B3EBA675A2D692"
+      }
+    ],
+    "note": "Three intermediate after-fix runs are retained. The final three after runs followed the final comparison-cell markup fix. No measured run was discarded.",
+    "round17After": [
+      {
+        "file": "C:\\Users\\vedan\\.t3\\userdata\\antigravity-tmp\\ac0a3dfd6ddd\\run-nSC3GG\\harper-r17\\r17-after-1.json",
+        "date": "2026-11-26T15:22:00.540Z",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pwa": "Not reported by Lighthouse 12",
+        "metrics": {
+          "first-contentful-paint": 1369.7759999999998,
+          "largest-contentful-paint": 1388.2759999999998,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0,
+          "speed-index": 1369.7759999999998,
+          "interactive": 1390.126,
+          "total-byte-weight": 60324
+        },
+        "wasmRequestCount": 0,
+        "wasmRequests": [],
+        "largestRequests": [
+          {
+            "url": "http://127.0.0.1:4195/_app/immutable/entry/start.sgLMKbY9.js",
+            "transferSize": 11659,
+            "resourceSize": 29855,
+            "networkRequestTime": 37.461999997496605,
+            "networkEndTime": 48.00499999523163
+          },
+          {
+            "url": "http://127.0.0.1:4195/_app/immutable/nodes/2.Die5_mZs.js",
+            "transferSize": 11419,
+            "resourceSize": 27328,
+            "networkRequestTime": 39.69699999690056,
+            "networkEndTime": 66.97499999403954
+          },
+          {
+            "url": "http://127.0.0.1:4195/_app/immutable/chunks/Blxmh8aE.js",
+            "transferSize": 11273,
+            "resourceSize": 28356,
+            "networkRequestTime": 37.95000000298023,
+            "networkEndTime": 48.538000002503395
+          }
+        ],
+        "lcpElement": "Not included in report; measured via Playwright PerformanceObserver as DIV (.mirror) size 30432 startTime 156 ms",
+        "command": "$env:CHROME_PATH = node -e \"const {chromium}=require('./packages/chrome-plugin/node_modules/@playwright/test'); process.stdout.write(chromium.executablePath())\"; node node_modules/.pnpm/lighthouse@12.4.0/node_modules/lighthouse/cli/index.js http://127.0.0.1:4195 --chrome-flags=\"--headless --no-sandbox\" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=\"$env:TEMP\\harper-r17\\r17-after-1.json\" --quiet",
+        "logSha256": "F9FC65A5D7FA0D83CD2F12924937E74372165D502797FCE63E4253A53F15BA19"
+      },
+      {
+        "file": "C:\\Users\\vedan\\.t3\\userdata\\antigravity-tmp\\ac0a3dfd6ddd\\run-nSC3GG\\harper-r17\\r17-after-2.json",
+        "date": "2026-11-26T15:22:39.183Z",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pwa": "Not reported by Lighthouse 12",
+        "metrics": {
+          "first-contentful-paint": 1384.7440000000004,
+          "largest-contentful-paint": 1406.0580000000004,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0,
+          "speed-index": 1384.7440000000004,
+          "interactive": 1406.0580000000004,
+          "total-byte-weight": 60324
+        },
+        "wasmRequestCount": 0,
+        "wasmRequests": [],
+        "largestRequests": [
+          {
+            "url": "http://127.0.0.1:4196/_app/immutable/entry/start.sgLMKbY9.js",
+            "transferSize": 11659,
+            "resourceSize": 29855,
+            "networkRequestTime": 48.62000000476837,
+            "networkEndTime": 56.819000005722046
+          },
+          {
+            "url": "http://127.0.0.1:4196/_app/immutable/nodes/2.Die5_mZs.js",
+            "transferSize": 11419,
+            "resourceSize": 27328,
+            "networkRequestTime": 51.86300000548363,
+            "networkEndTime": 80.358000010252
+          },
+          {
+            "url": "http://127.0.0.1:4196/_app/immutable/chunks/Blxmh8aE.js",
+            "transferSize": 11273,
+            "resourceSize": 28356,
+            "networkRequestTime": 49.14900000393391,
+            "networkEndTime": 62.480000004172325
+          }
+        ],
+        "lcpElement": "Not included in report; measured via Playwright PerformanceObserver as DIV (.mirror) size 30432 startTime 156 ms",
+        "command": "$env:CHROME_PATH = node -e \"const {chromium}=require('./packages/chrome-plugin/node_modules/@playwright/test'); process.stdout.write(chromium.executablePath())\"; node node_modules/.pnpm/lighthouse@12.4.0/node_modules/lighthouse/cli/index.js http://127.0.0.1:4196 --chrome-flags=\"--headless --no-sandbox\" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=\"$env:TEMP\\harper-r17\\r17-after-2.json\" --quiet",
+        "logSha256": "C971D500E63FBB0F08DA1C35BB30849A315B8E67B090B605792D08F2C68BC4B2"
+      },
+      {
+        "file": "C:\\Users\\vedan\\.t3\\userdata\\antigravity-tmp\\ac0a3dfd6ddd\\run-nSC3GG\\harper-r17\\r17-after-3.json",
+        "date": "2026-11-26T15:23:13.712Z",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "pwa": "Not reported by Lighthouse 12",
+        "metrics": {
+          "first-contentful-paint": 1380.8600000000001,
+          "largest-contentful-paint": 1410.8599999999997,
+          "total-blocking-time": 4.999999999999773,
+          "cumulative-layout-shift": 0,
+          "speed-index": 1380.8600000000001,
+          "interactive": 1412.9499999999998,
+          "total-byte-weight": 60324
+        },
+        "wasmRequestCount": 0,
+        "wasmRequests": [],
+        "largestRequests": [
+          {
+            "url": "http://127.0.0.1:4197/_app/immutable/entry/start.sgLMKbY9.js",
+            "transferSize": 11659,
+            "resourceSize": 29855,
+            "networkRequestTime": 42.20200000703335,
+            "networkEndTime": 50.246999993920326
+          },
+          {
+            "url": "http://127.0.0.1:4197/_app/immutable/nodes/2.Die5_mZs.js",
+            "transferSize": 11419,
+            "resourceSize": 27328,
+            "networkRequestTime": 44.59000001847744,
+            "networkEndTime": 70.44100001454353
+          },
+          {
+            "url": "http://127.0.0.1:4197/_app/immutable/chunks/Blxmh8aE.js",
+            "transferSize": 11273,
+            "resourceSize": 28356,
+            "networkRequestTime": 42.51000000536442,
+            "networkEndTime": 50.788000002503395
+          }
+        ],
+        "lcpElement": "Not included in report; measured via Playwright PerformanceObserver as DIV (.mirror) size 30432 startTime 156 ms",
+        "command": "$env:CHROME_PATH = node -e \"const {chromium}=require('./packages/chrome-plugin/node_modules/@playwright/test'); process.stdout.write(chromium.executablePath())\"; node node_modules/.pnpm/lighthouse@12.4.0/node_modules/lighthouse/cli/index.js http://127.0.0.1:4197 --chrome-flags=\"--headless --no-sandbox\" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=\"$env:TEMP\\harper-r17\\r17-after-3.json\" --quiet",
+        "logSha256": "BEA35514AFF53C6880F155C0864EB9F417BD401AE45CD8B2F6A5F9D0DC078C69"
+      }
+    ],
+    "round17Medians": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1380.8600000000001,
+        "largest-contentful-paint": 1406.0580000000004,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1380.8600000000001,
+        "interactive": 1406.0580000000004,
+        "total-byte-weight": 60324
+      },
+      "wasmRequestCount": 0
+    },
+    "round17LcpElement": {
+      "tag": "DIV",
+      "id": "",
+      "size": 30432,
+      "startTimeMs": 156,
+      "text": "Our small team has an idea worth sharing. This is an useful place to begin.\nCan we make this clearer",
+      "sourceLog": "r17-browser.log",
+      "sourceLogSha256": "780570CBB4DBB9AC45B5D2B20EC6695E279685F38AD0623E5B7B492C409FB9FF"
+    },
+    "round17Result": "Performance 100 across all 3 runs (FCP median 1380.86 ms, LCP median 1406.06 ms, total-byte-weight 60324 B, wasmRequestCount 0). Engine loads only on user interaction."
+  }
+}
